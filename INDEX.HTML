@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ateliê Terra & Traço | Galeria Rústica</title>
+    <!-- Fontes artísticas -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-marrom: #1c1816;        /* Marrom fosco escuro de fundo */
+            --card-marrom: #25201d;      /* Marrom um pouco mais claro para os cards */
+            --text-creme: #e8e2d5;       /* Tom creme/linho para leitura agradável */
+            --accent-terracota: #c86d51; /* Tom rústico/barro para detalhes */
+            --accent-ourovelho: #c5a059; /* Dourado envelhecido elegante */
+            --muted: #968c83;            /* Texto secundário discreto */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-marrom);
+            color: var(--text-creme);
+            font-family: 'Jost', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* CABEÇALHO RÚSTICO */
+        header {
+            text-align: center;
+            padding: 5rem 2rem 3rem;
+            background: linear-gradient(to bottom, #141110, var(--bg-marrom));
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        header h1 {
+            font-size: 3.8rem;
+            letter-spacing: 3px;
+            color: var(--accent-ourovelho);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        header p {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 1.15rem;
+        }
+
+        /* CARTAZ PRINCIPAL (SEU DESENHO) */
+        .cartaz-section {
+            max-width: 1050px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .cartaz-banner {
+            background-color: var(--card-marrom);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .cartaz-tag {
+            position: absolute;
+            top: -14px;
+            left: 30px;
+            background: var(--accent-terracota);
+            color: #fff;
+            padding: 6px 16px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cartaz-img {
+            flex: 1;
+            min-width: 280px;
+            height: 380px;
+            background: #151312;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .cartaz-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(15%);
+        }
+
+        .cartaz-info {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        .cartaz-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-ourovelho);
+        }
+
+        .cartaz-info p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* GALERIA ESPAÇADA E LIMPA */
+        .gallery-container {
+            max-width: 1250px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            border-left: 3px solid var(--accent-terracota);
+            padding-left: 1rem;
+            letter-spacing: 1px;
+            color: var(--text-creme);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .card {
+            background-color: var(--card-marrom);
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(197, 160, 89, 0.4);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+        }
+
+        .card-img {
+            height: 320px;
+            background: #151312;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: sepia(10%);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.03);
+        }
+
+        /* ETIQUETAS DE STATUS */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            z-index: 2;
+        }
+
+        .badge.promo {
+            background-color: var(--accent-terracota);
+            color: #fff;
+        }
+
+        .badge.auction {
+            background-color: var(--accent-ourovelho);
+            color: #1c1816;
+        }
+
+        .card-content {
+            padding: 1.8rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-creme);
+        }
+
+        .artist {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-current {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--accent-ourovelho);
+        }
+
+        .price-old {
+            font-size: 0.95rem;
+            color: var(--muted);
+            text-decoration: line-through; rel: 0.8;
+        }
+
+        /* BOTÕES ESTILO RÚSTICO */
+        .btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: transparent;
+            border: 1px solid var(--accent-ourovelho);
+            color: var(--accent-ourovelho);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-ourovelho);
+            color: #1c1816;
+        }
+
+        .btn-auction {
+            border-color: var(--accent-terracota);
+            color: var(--accent-terracota);
+        }
+        .btn-auction:hover {
+            background: var(--accent-terracota);
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: #141110;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            color: var(--muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>TERRA & TRAÇO</h1>
+        <p>Ateliê de artes visuais, texturas e expressões autênticas</p>
+    </header>
+
+    <!-- SEÇÃO DO CARTAZ (Seu Desenho Principal) -->
+    <section class="cartaz-section">
+        <div class="cartaz-banner">
+            <div class="cartaz-tag">Em Cartaz</div>
+            <div class="cartaz-img">
+                <!-- SUBSTITUA "sua-arte.jpg" PELO NOME DO SEU DESENHO -->
+                <img src="./02cc7c59-c900-49b6-844c-340663673886.jpg" alt="Meu Desenho em Destaque">
+            </div>
+            <div class="cartaz-info">
+                <h2>Raízes Profundas</h2>
+                <p>A obra principal da exposição temporária. Desenvolvida com traços marcantes e camadas texturizadas que remetem à essência da terra e à força do tempo. Uma peça única para colecionadores.</p>
+                <div class="pricing">
+                    <span class="price-current">R$ 1.450,00</span>
+                </div>
+                <button class="btn" onclick="alert('Obrigado pelo interesse! Redirecionando para aquisição da obra em cartaz.')">Adquirir Obra</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA PRINCIPAL COM VÁRIAS OBRAS -->
+    <main class="gallery-container">
+        <h2 class="section-title">Coleção & Leilões Ativos</h2>
+        
+        <div class="grid">
+            
+            <!-- Obra 1: Promoção -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge promo">Promoção Relâmpago</span>
+                    <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=700&q=80" alt="Silêncio Orgânico">
+                </div>
+                <div class="card-content">
+                    <h3>Silêncio Orgânico</h3>
+                    <p class="artist">Por: Ateliê Terra</p>
+                    <div class="pricing">
+                        <span class="price-current" id="preco-1">R$ 480,00</span>
+                        <span class="price-old">R$ 680,00</span>
+                    </div>
+                    <button class="btn" onclick="alert('Obra adicionada ao carrinho de compras!')">Adquirir Obra</button>
+                </div>
+            </div>
+
+            <!-- Obra 2: Leilão (Com preço mudando via JavaScript) -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge auction">Em Leilão</span>
+                    <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=700&q=80" alt="Elegância Bruta">
+                </div>
+                <div class="card-content">
+                    <h3>Elegância Bruta</h3>
+                    <p class="artist">Por: Convidado</p>
+                    <div class="pricing">
+                        <span class="price-current" id="lance-2">Lance Atual: R$ 920,00</span>
+                    </div>
+                    <button class="btn btn-auction" onclick="darLance()">Dar Novo Lance</button>
+                </div>
+            </div>
+
+            <!-- Obra 3: Venda Normal -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1582561226786-218204b77f15?auto=format&fit=crop&w=700&q=80" alt="Cores da Terra">
+                </div>
+                <div class="card-content">
+                    <h3>Cores da Terra</h3>
+                    <p class="artist">Por: Ateliê Terra</p>
+                    <div class="pricing">
+                        <span class="price-current">R$ 1.100,00</span>
+                    </div>
+                    <button class="btn" onclick="alert('Obra adicionada ao carrinho de compras!')">Adquirir Obra</button>
+                </div>
+            </div>
+
+            <!-- Obra 4: Promoção -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge promo">Promoção</span>
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=700&q=80" alt="Geometria do Tempo">
+                </div>
+                <div class="card-content">
+                    <h3>Geometria do Tempo</h3>
+                    <p class="artist">Por: Artista Convidado</p>
+                    <div class="pricing">
+                        <span class="price-current">R$ 750,00</span>
+                        <span class="price-old">R$ 950,00</span>
+                    </div>
+                    <button class="btn" onclick="alert('Obra adicionada ao carrinho de compras!')">Adquirir Obra</button>
+                </div>
+            </div>
+
+            <!-- Obra 5: Leilão -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="badge auction">Em Leilão</span>
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Fragmentos Rústicos">
+                </div>
+                <div class="card-content">
+                    <h3>Fragmentos Rústicos</h3>
+                    <p class="artist">Por: Ateliê Terra</p>
+                    <div class="pricing">
+                        <span class="price-current">Lance Atual: R$ 1.350,00</span>
+                    </div>
+                    <button class="btn btn-auction" onclick="darLance()">Dar Novo Lance</button>
+                </div>
+            </div>
+
+            <!-- Obra 6: Venda Normal -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80" alt="Horizonte Sombrio">
+                </div>
+                <div class="card-content">
+                    <h3>Horizonte Sombrio</h3>
+                    <p class="artist">Por: Convidado</p>
+                    <div class="pricing">
+                        <span class="price-current">R$ 890,00</span>
+                    </div>
+                    <button class="btn" onclick="alert('Obra adicionada ao carrinho de compras!')">Adquirir Obra</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Ateliê Terra & Traço. Arte rústica contemporânea.</p>
+    </footer>
+
+    <!-- SCRIPT DE PREÇOS / DINÂMICA DE LEILÃO -->
+    <script>
+        // Função simples para interagir com o leilão
+        function darLance() {
+            let valor = prompt("Insira o valor do seu lance (Mínimo recomendado: R$ 950,00):");
+            if (valor) {
+                alert("Lance de R$ " + valor + " registrado com sucesso! Você está liderando o leilão.");
+            }
+        }
+
+        // Simulação opcional: Mudança automática de preços promocionais a cada 10 segundos (exemplo de efeito dinâmico)
+        setInterval(() => {
+            const precoPromo = document.getElementById('preco-1');
+            // Só um efeito visual demonstrativo de alteração de preço relâmpago
+            if(precoPromo) {
+                precoPromo.style.opacity = '0.5';
+                setTimeout(() => {
+                    precoPromo.style.opacity = '1';
+                }, 300);
+            }
+        }, 8000);
+    </script>
+
+</body>
+</html>
